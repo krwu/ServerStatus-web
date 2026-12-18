@@ -18,7 +18,7 @@ This is a web ui for [BotoX's ServerStatus](https://github.com/BotoX/ServerStatu
 
 You MUST install and run [BotoX's ServerStatus](https://github.com/BotoX/ServerStatus/) first. This is just a drop-in replacement for its web interface.
 
-Requires **Node.js 22+** to build from source.
+Requires **Node.js 24+** to build from source.
 
 ### **With release version:**
 
@@ -28,7 +28,7 @@ Requires **Node.js 22+** to build from source.
 
 ### **Built by your self:**
 
-1. You need Node.js 22+, npm / yarn installed.
+1. You need Node.js 24+, npm / yarn installed.
 2. Clone the repo to your machine.
 3. Enter the root directory of this project.
 4. Install dependecies with npm / yarn.

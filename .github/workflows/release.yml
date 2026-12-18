@@ -4,28 +4,52 @@ on:
   push:
     branches: [master]
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+permissions:
+  contents: write
+  pull-requests: write
 
+jobs:
+  release:
+    runs-on: ubuntu-latest
     steps:
+      - name: Run release-please
+        id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
       - name: Checkout
+        if: ${{ steps.release.outputs.release_created }}
         uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.release.outputs.tag_name }}
+
       - name: Setup Node.js environment
+        if: ${{ steps.release.outputs.release_created }}
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: "npm"
+
       - name: Install dependencies
+        if: ${{ steps.release.outputs.release_created }}
         run: npm ci
+
       - name: Build
+        if: ${{ steps.release.outputs.release_created }}
         run: npm run build
-      - name: Rename output dir
-        run: mv dist sergate
-      - name: Make zip file
-        run: zip -r -9 sergate.zip ./sergate -x .gitignore
-      - name: Semantic release
-        run: npx semantic-release
+
+      - name: Package release asset
+        if: ${{ steps.release.outputs.release_created }}
+        run: |
+          mv dist sergate
+          zip -r -9 "sergate-${{ steps.release.outputs.version }}.zip" ./sergate -x .gitignore
+
+      - name: Upload release asset
+        if: ${{ steps.release.outputs.release_created }}
         env:
-          CI: true
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ steps.release.outputs.tag_name }}" "sergate-${{ steps.release.outputs.version }}.zip" --clobber
