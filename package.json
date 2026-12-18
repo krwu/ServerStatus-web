@@ -1,5 +1,6 @@
 {
   "name": "serverstatus-webui",
+  "version": "4.0.0",
   "description": "It's a simple, clean webui for ServerStatus, built with react and Ant Design",
   "keywords": [
     "ServerStatus",
@@ -11,7 +12,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "bugs": {
     "url": "https://github.com/krwu/ServerStatus-web/issues"
@@ -23,10 +24,10 @@
     "url": "https://github.com/krwu/ServerStatus-web.git"
   },
   "dependencies": {
-    "@ant-design/icons": "^6.1.0",
-    "antd": "^6.1.1",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
+    "@ant-design/icons": "^6.3.4",
+    "antd": "^6.7.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-intl-universal": "^2.14.0"
   },
   "scripts": {
@@ -49,14 +50,11 @@
     ]
   },
   "devDependencies": {
-    "@types/node": "^22.19.0",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
-    "@vitejs/plugin-react": "^6.0.1",
-    "oxlint": "^1.28.0",
-    "semantic-release": "^25.0.2",
-    "@semantic-release/changelog": "^6.0.2",
-    "@semantic-release/git": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
     "typescript": "~5.9.3",
     "vite": "^8.4.4"
   }
